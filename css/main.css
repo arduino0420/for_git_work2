@@ -14,7 +14,7 @@ p, ul {
   margin: 0;
   padding: 0;
 }
-div,li {
+div, li {
   box-sizing: border-box;
 }
 .header_nav {
@@ -26,6 +26,7 @@ div,li {
   position: fixed;
   top: 0;
   width: 100%;
+  z-index: 100;
 }
 .global_nav_item {
   color: #fff;
@@ -54,8 +55,10 @@ div,li {
   width: 100%;
 }
 .section_inner {
-  padding: 220px 10% 40px;
+  padding: 50px 10% 30px;
 }
+
+/* 【要件】header（キービジュアル）: 上下中央寄せ */
 .key {
   height: 500px;
   background: center / cover no-repeat url("../images/sample_key.jpg");
@@ -63,11 +66,17 @@ div,li {
   font-weight: bold;
   display: flex;
   flex-direction: column;
-  justify-content: center; /* 上下だけ中央にする */
+  justify-content: center;
+  margin-top: 60px;
 }
 .key h1{
   font-size: 2.5rem;
+  margin: 0;
 }
+.key p {
+  margin: 0;
+}
+
 .section_title {
   font-family: 'Noto Serif JP', serif;
   font-weight: bold;
@@ -85,9 +94,12 @@ div,li {
 .center {
   text-align: center;
 }
+
+/* 【要件】CONCEPTセクション: 横並び・幅指定（60%, 35%） */
 .concept_content {
   display: flex;
   justify-content: space-between;
+  align-items: center;
 }
 .concept_content p {
   width: 60%;
@@ -95,59 +107,99 @@ div,li {
 .concept_content img {
   width: 35%;
 }
+
+/* 【要件】MENUセクション: 背景画像の指定とスクロール固定 */
 .menu_section {
   background: center / cover no-repeat fixed url("../images/sample_menu_bg.jpg");
 }
-dl {
-  display: flex;
-}
-dt {
-  width: 80px;
-}
-dd {
-  flex: 1;
-}
-.menu_section .coffee_list li .coffee_menu_image {
-  width: 20%;
-}
-/* liを横並びの箱にする */
-.menu_section ul {
+
+/* --- Recommended menu (パンケーキ側) の設定 --- */
+.recommended_list {
   display: flex;
   justify-content: space-between;
+  padding: 0;
+  margin-bottom: 40px;
 }
-.menu_section li img {
-  width: 55%;
-}
-.menu_section li .menu_info {
-  width: 45%;
-}
-.menu_section li {
+/* 各メニュー全体の横幅を 49% に指定 */
+.recommended_list li {
   width: 49%;
   display: flex;
-  flex-direction: row; /* 明示的に「横並び」を指定する */
-  align-items: flex-start; /* 上そろえにする(お好みで) */
+  justify-content: space-between;
+  align-items: flex-start;
+  background-color: #fff; /* 白背景 */
 }
+/* 画像の横幅を 55% に指定 */
+.recommended_list li img {
+  width: 55%;
+  height: auto;
+}
+/* テキスト部分の横幅（45%にして隙間なく配置） */
+.recommended_list li .menu_info {
+  width: 45%;
+  padding: 15px;
+}
+.recommended_list li .menu_info h2 {
+  font-size: 1.1rem;
+  margin: 0 0 10px 0;
+}
+
+/* --- Coffee menu (コーヒー側) の設定 --- */
+/* 黄緑色の背景色（rgb(205, 228, 159)）と、指定の「余白 20px」を適用 */
 .coffee_list {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   background-color: rgb(205, 228, 159);
   padding: 20px;
+  margin: 0;
 }
+/* 各コーヒーメニュー全体の横幅を 49% に指定 */
 .coffee_list li {
   width: 49%;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   margin-bottom: 20px;
 }
-.coffee_list li .coffee_info {
-  width: 80%;
+/* 下段の余白調整 */
+.coffee_list li:nth-last-child(-n+2) {
+  margin-bottom: 0;
 }
+/* コーヒー画像の横幅を 20% に指定し、丸くする */
 .coffee_list img {
   width: 20%;
+  height: auto;
   border-radius: 50%;
 }
+/* コーヒー情報のテキスト部分の横幅を 80% に指定 */
+.coffee_list li .coffee_info {
+  width: 80%;
+  padding-left: 15px;
+}
+.coffee_list li .coffee_info h2 {
+  font-size: 1.1rem;
+  margin: 0;
+}
 
+/* 【要件】ACCESSセクション: dtとddの横並び */
+dl {
+  display: flex;
+  margin: 15px 0;
+}
+dt {
+  width: 100px;
+  font-weight: bold;
+}
+dd {
+  margin: 0;
+  flex: 1;
+}
+iframe {
+  width: 100%;
+  margin-top: 20px;
+}
+
+/* 【要件】footer: 背景色、文字色、高さ75px、中央寄せ */
 footer {
   position: absolute;
   bottom: 0;
@@ -166,15 +218,16 @@ footer nav ul {
   align-items: center;
 }
 footer nav li {
-  margin: 0 10px;
+  margin: 0 15px;
 }
 footer a {
   color: #fff;
   text-decoration: none;
 }
 footer img {
-  width: 100px; /* サイズはお好みで調整 */
+  width: 100px;
 }
-iframe {
-  width: 100%;
+footer p {
+  font-size: 0.8rem;
+  margin-top: 5px;
 }
